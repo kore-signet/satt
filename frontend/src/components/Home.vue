@@ -171,7 +171,7 @@ const time_taken = computed(() => {
         <hr />
     </p>
     originally by
-    <a href="https://twitter.com/bryanbakedbean" class="link" target="_blank" rel="noopener">@bryanbakedbean</a>
+    <a href="https://bsky.app/profile/robin-song.bsky.social" class="link" target="_blank" rel="noopener">Robinsong</a>
     /
     currently upkept by
     <a class="link" href="https://cat-girl.gay" target="_blank" rel="noopener">kore signet</a>
