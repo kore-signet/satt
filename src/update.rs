@@ -31,7 +31,11 @@ pub async fn update_database(
     db_dir: PathBuf,
 ) -> Result<(), Box<dyn std::error::Error + Sync + Send>> {
     actix_web::rt::task::spawn_blocking(move || {
-        let mut mirror_reader = ureq::get("https://memorious-records-2.cat-girl.gay/all-plaintext.zip").call()?.into_reader();
+        let mut mirror_reader =
+            ureq::get("https://memorious-records-2.cat-girl.gay/all-plaintext.zip")
+                .call()?
+                .into_body()
+                .into_reader();
         let mut mirror_bytes = Vec::new();
         mirror_reader.read_to_end(&mut mirror_bytes)?;
 
@@ -39,21 +43,23 @@ pub async fn update_database(
         let mut builder: DatabaseBuilder<StoredEpisode, EpMetadata, ()> =
             DatabaseBuilder::default();
 
-        let seasons: BTreeMap<SeasonId, Season> = serde_json::from_reader(
-            mirror.by_name("seasons.json")?,
-        )?;
+        let seasons: BTreeMap<SeasonId, Season> =
+            serde_json::from_reader(mirror.by_name("seasons.json")?)?;
 
         for Season { id, episodes, .. } in seasons.into_values() {
             let season_id = id;
 
             for episode in episodes {
-                let Some(DownloadOptions { plain }) = episode.download else { continue };
+                let Some(DownloadOptions { plain }) = episode.download else {
+                    continue;
+                };
 
-                let mut episode_file = match mirror.by_name(
-                    &plain.to_string_lossy()
-                ) {
+                let mut episode_file = match mirror.by_name(&plain.to_string_lossy()) {
                     Ok(v) => v,
-                    Err(e) => { eprintln!("Couldn't read {}: {e}", &episode.title); continue },
+                    Err(e) => {
+                        eprintln!("Couldn't read {}: {e}", &episode.title);
+                        continue;
+                    }
                 };
 
                 let mut text = String::with_capacity((episode_file.compressed_size() * 2) as usize);

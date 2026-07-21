@@ -91,7 +91,7 @@ pub async fn search(
 
     let querying_start_moment = Instant::now();
 
-    let results_iter = db.query(&query).group_by(|r| r.id.doc);
+    let results_iter = db.query(&query).chunk_by(|r| r.id.doc);
     for (doc_id, results) in results_iter
         .into_iter()
         .skip(request._curiosity_internal_offset)
@@ -107,11 +107,35 @@ pub async fn search(
         episode.field("title", doc.title.as_str());
 
         let mut download = episode.object_field("download");
-        download.field("txt", format!("{RECORDS_URL}/{}/{}.txt", doc.season.as_ref(), doc.slug.as_str()).as_str());
-        download.field("pdf", format!("{RECORDS_URL}/{}/{}.pdf", doc.season.as_ref(), doc.slug.as_str()).as_str());
-        download.field("epub", format!("{RECORDS_URL}/{}/{}.epub", doc.season.as_ref(), doc.slug.as_str()).as_str());
+        download.field(
+            "txt",
+            format!(
+                "{RECORDS_URL}/{}/{}.txt",
+                doc.season.as_ref(),
+                doc.slug.as_str()
+            )
+            .as_str(),
+        );
+        download.field(
+            "pdf",
+            format!(
+                "{RECORDS_URL}/{}/{}.pdf",
+                doc.season.as_ref(),
+                doc.slug.as_str()
+            )
+            .as_str(),
+        );
+        download.field(
+            "epub",
+            format!(
+                "{RECORDS_URL}/{}/{}.epub",
+                doc.season.as_ref(),
+                doc.slug.as_str()
+            )
+            .as_str(),
+        );
         download.end();
-        
+
         if let Some(docs_id) = doc.docs_id.as_ref() {
             episode.field("docs_id", docs_id.as_str());
         }

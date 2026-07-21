@@ -105,6 +105,8 @@ pub enum SeasonId {
     MediaClubPlus = 14,
     #[strum(serialize = "perpetua")]
     Perpetua = 16,
+    #[strum(serialize = "side-story")]
+    SideStory = 17,
     #[strum(serialize = "unknown-string")]
     #[default]
     Other = 13,

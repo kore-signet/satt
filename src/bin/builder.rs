@@ -27,7 +27,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let season_id = id;
 
         for episode in episodes {
-            let Some(DownloadOptions { plain }) = episode.download else { continue };
+            let Some(DownloadOptions { plain }) = episode.download else {
+                continue;
+            };
             let text = std::fs::read_to_string(Path::new("./data/").join(plain))?;
             let ep_id: u32 = ((season_id as u32 + 1) * 1000) + episode.sorting_number as u32;
 

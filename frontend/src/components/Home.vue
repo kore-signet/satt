@@ -166,7 +166,7 @@ const time_taken = computed(() => {
   <footer>
     <p>
     <p>powered by
-      <a href="https://transcriptsatthetable.com" class="link" target="_blank"
+      <a href="http://transcriptsatthetable.com" class="link" target="_blank"
         rel="noopener">transcriptsatthetable.com</a> 
         <hr />
     </p>

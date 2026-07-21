@@ -7,7 +7,7 @@ RUN npm install .
 RUN npm run build
 
 
-FROM rust:1.84.0-bullseye as builder
+FROM rust:1.97.0-bullseye as builder
 
 WORKDIR /usr/src/joie
 

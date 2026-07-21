@@ -81,12 +81,14 @@ const season_options = [
   {
     label: 'Others',
     items: [
-
-      {
-        label: 'Extras', value: 'extras'
-      },
       {
         label: 'Media Club Plus', value: 'media-club-plus'
+      },
+      {
+        label: 'Side Story', value: 'side-story'
+      },
+      {
+        label: 'Extras', value: 'extras'
       },
       {
         label: 'Other', value: 'other'
