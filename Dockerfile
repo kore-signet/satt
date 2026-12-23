@@ -1,4 +1,4 @@
-FROM node:20-bullseye-slim as nodebuilder
+FROM node:trixie-slim as nodebuilder
 
 WORKDIR /usr/src/
 COPY frontend frontend
@@ -7,7 +7,7 @@ RUN npm install .
 RUN npm run build
 
 
-FROM rust:1.97.0-bullseye as builder
+FROM rust:1-trixie as builder
 
 WORKDIR /usr/src/joie
 
@@ -16,7 +16,7 @@ COPY src src
 
 RUN cargo build --profile production --bin satt
 
-FROM debian:bullseye-slim
+FROM debian:trixie-slim
 
 RUN apt-get update && \
     apt-get dist-upgrade -y && \
