@@ -18,7 +18,7 @@ const RECORDS_URL: &str = "https://memorious-records.cat-girl.gay";
 
 #[derive(Clone, Debug)]
 enum QueryFilter {
-    Seasons(ArrayVec<SeasonId, 16>),
+    Seasons(ArrayVec<SeasonId, 32>),
     Passthrough,
 }
 

@@ -14,7 +14,7 @@ pub struct SearchRequest {
     #[serde(default)]
     pub kind: QueryKind,
     #[serde(default, deserialize_with = "deserialize_stringified_list")]
-    pub seasons: ArrayVec<SeasonId, 16>,
+    pub seasons: ArrayVec<SeasonId, 32>,
     #[serde(default)]
     pub highlight: bool,
     #[serde(default)]
@@ -42,7 +42,7 @@ pub fn page_size_default() -> usize {
 // https://github.com/actix/actix-web/issues/1301#issuecomment-747403932
 pub fn deserialize_stringified_list<'de, D, I>(
     deserializer: D,
-) -> std::result::Result<ArrayVec<I, 16>, D::Error>
+) -> std::result::Result<ArrayVec<I, 32>, D::Error>
 where
     D: serde::de::Deserializer<'de>,
     I: serde::de::DeserializeOwned,
@@ -53,7 +53,7 @@ where
     where
         I: serde::de::DeserializeOwned,
     {
-        type Value = ArrayVec<I, 16>;
+        type Value = ArrayVec<I, 32>;
 
         fn expecting(&self, formatter: &mut std::fmt::Formatter) -> std::fmt::Result {
             formatter.write_str("a string containing a list")
